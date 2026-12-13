@@ -5,6 +5,7 @@ description: >-
   using AI Requirement Router (`ctxscribe`). Also scans the codebase to discover business modules.
   Use when the user asks to record a requirement, feature request, bug, enhancement or change
   request, classify or search existing requirements, or scan / discover / sync project modules.
+  Also use it to incubate ideas (drafts that are NOT requirements: "ý tưởng", brainstorm, design options).
   Also use it BEFORE analyzing or explaining how existing code, a screen, menu, flow or module
   works, to reuse a saved analysis instead of re-reading the code.
 ---
@@ -55,6 +56,18 @@ Do not capture ordinary questions or explanations. Root-cause investigations (`a
 
    Add `--related ID` (repeatable) or `--project PROJECT_ID` when needed. Status `duplicate`, `possible_duplicate` or `needs_clarification` means **not saved**. Claim success only when `success` is true and `data.status == "saved"`.
 6. **Report:** requirement id, project, module(s), title, `data.file`, and `data.analysis_plan_file`. If saved, suggest committing the changed file (do not commit yourself).
+
+## Ideas are drafts, not requirements
+
+When the user is brainstorming (says "idea", "ý tưởng", "brainstorm", asks which design or approach is best, or wants a solution sketched), store it as an idea and do **not** run `save`:
+
+```bash
+$ARR idea add --module ID --title "TITLE" --text "the idea in a few sentences" --json   # module may not exist yet
+$ARR idea append IDEA_ID --section Solution --file - --json   # pipe long solutions, wireframes, code sketches
+$ARR idea update IDEA_ID --status exploring --note "decision so far" --json
+```
+
+Put the long solution in the idea (`append`), never in a requirement. Never implement an idea, and never treat `.ctxscribe/ideas/` as a spec. When the user says it is decided, `$ARR idea promote IDEA_ID --criteria "..." --json` writes a short requirement (add the module first with `add-modules` if `idea add` reported `module_registered: false`). List with `$ARR idea list --json`, read with `$ARR idea show IDEA_ID --json` (outline) or `--full`.
 
 ## Other tasks (details in the references above)
 

@@ -117,6 +117,17 @@ Stores **one canonical, freshness-checked file** per subject under `.ctxscribe/a
 | Save/update canonical analysis | `ctxscribe analysis save --module classes --subject attendance-rate --source src/... --body-file note.md` | Requires a `## TL;DR` (≤ 40 lines); updates `_index.md` atomically with lock & `--base-version` guard |
 | List or rebuild index | `ctxscribe analysis list --check` / `ctxscribe analysis index` | Lists subjects with freshness status and regenerates `_index.md` |
 
+### D2. Idea Incubator (`ctxscribe idea`)
+Drafts live in `.ctxscribe/ideas/<module>/` — **outside `requirements/`**, so nothing there is implemented automatically. Ideas can be long (solutions, wireframes, code) and grow over time; the module may not exist yet.
+
+| Goal | Command | Outcome |
+|---|---|---|
+| Start an idea | `ctxscribe idea add -m students -t "Bulk add grid" --text "..."` | Creates `IDEA-STUDENTS-001-<slug>.md` (any module slug, new or existing) |
+| Add a long solution | `ctxscribe idea append STUDENTS-001 --section Solution --file notes.md` | Appends under `## Solution` (or any section name) without touching the rest |
+| Track progress | `ctxscribe idea update STUDENTS-001 --status exploring --note "chose grid"` | Statuses: `new`, `exploring`, `ready`, `promoted`, `parked`, `dropped` |
+| Browse | `ctxscribe idea list [--module M] [--status S] [--query TEXT]` / `ctxscribe idea show STUDENTS-001 [--full]` | Compact list; `show` returns an outline unless `--full` |
+| Make it official | `ctxscribe idea promote STUDENTS-001 --criteria "..."` | Writes a **short** requirement (needs a registered module) and links both ways |
+
 ### E. Token Optimizer & Secret Redaction (`ctxscribe token`)
 | Goal | Command | Outcome |
 |---|---|---|

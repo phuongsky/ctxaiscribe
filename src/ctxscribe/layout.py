@@ -68,7 +68,22 @@ ctxscribe analysis find --query "<flow>"                     # reuse a cached co
 ctxscribe analysis save --subject "<flow>" --module <module> # cache a new analysis
 ```
 
-## 3. Business rules (governance)
+## 3. Ideas (drafts, not requirements)
+
+Brainstorm here instead of in `requirements/`: ideas never trigger automation and may be long
+(solutions, wireframes, code). The module can be new. Ask your agent: *"Save this as an idea in
+module students: ..."*. Behind it:
+
+```bash
+ctxscribe idea add -m <module> -t "Idea title" --text "..."  # start an idea (module may not exist yet)
+ctxscribe idea append <id> --section Solution --file notes.md # add a long solution, wireframe or code
+ctxscribe idea update <id> --status exploring --note "..."   # new | exploring | ready | parked | dropped
+ctxscribe idea list --module <module>                        # browse ideas (compact)
+ctxscribe idea show <id>                                     # outline; add --full for everything
+ctxscribe idea promote <id> --criteria "..."                 # decided: write a short requirement
+```
+
+## 4. Business rules (governance)
 
 ```bash
 ctxscribe governance init                                    # rule scaffold + base pack
@@ -80,7 +95,7 @@ ctxscribe governance sync                                    # refresh generated
 
 Fill the `TODO` sections of the new rule, validate, then set `status: ACTIVE` once it is approved.
 
-## 4. Root-cause investigation (skill `arr-investigation`)
+## 5. Root-cause investigation (skill `arr-investigation`)
 
 ```bash
 ctxscribe governance pack add investigation                  # install the pack (once)
@@ -89,7 +104,7 @@ ctxscribe governance pack add investigation                  # install the pack 
 Ask: *"Use arr-investigation to find the root cause of ..."*. Reports go to
 `governance/.investigation/cases/`.
 
-## 5. Maintain
+## 6. Maintain
 
 ```bash
 ctxscribe upgrade                     # update the CLI, skills and generated files
@@ -104,6 +119,7 @@ ctxscribe export --bundle             # bundle the context for sharing
 | `modules.json`                      | Your business modules (edit freely)                  |
 | `requirements/`                     | Saved requirements, one folder per module            |
 | `analysis/`                         | Cached code-flow analyses                            |
+| `ideas/`                            | Idea drafts (not requirements, never auto-run)       |
 | `governance/business-rules/rules/`  | Your business rules (`BR-<MODULE>-NNN`)              |
 | `governance/.investigation/`        | Optional investigation pack; reports in `cases/`     |
 
@@ -113,7 +129,12 @@ Refresh them with `ctxscribe governance sync`; do not edit them by hand.
 
 # SHA-256 of README texts written by earlier releases. An unedited copy is refreshed in place;
 # anything else (a README you changed) is left alone.
-PREVIOUS_README_HASHES = frozenset({"7cacd6cec44d7f940377e8850be0ec3fbee435f3b963b4685483688ca30ae230"})
+PREVIOUS_README_HASHES = frozenset(
+    {
+        "7cacd6cec44d7f940377e8850be0ec3fbee435f3b963b4685483688ca30ae230",
+        "fb332d00bb4dcfc51a3d0cb3e325b32f069e7b64705110bcafe5a985f6c163af",
+    }
+)
 
 
 def ensure_readme(config_dir: Path) -> bool:

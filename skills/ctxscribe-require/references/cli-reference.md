@@ -1097,3 +1097,26 @@ uvx --from git+https://github.com/phuongsky/ctxaiscribe ctxscribe upgrade [--glo
 - When `--source` is an existing local directory, automatically adds `--editable` before `--force` install.
 - Uses the newly installed `ctxscribe` binary for `governance sync` and `sync context` when Step 2 upgrades the CLI.
 
+---
+
+### 19. `ctxscribe idea`
+
+Idea incubator: drafts kept in `.ctxscribe/ideas/<module>/IDEA-<MODULE>-NNN-<slug>.md`, **outside `requirements/`**. Nothing in `ideas/` is implemented automatically. An idea may be long (solutions, wireframes, code sketches) and grows over time; only `promote` writes a short requirement. The module does **not** have to exist yet.
+
+```bash
+ctxscribe idea add     --module M --title "T" [--text TEXT | --file PATH|-] [--status S] [--project ID] [--json]
+ctxscribe idea list    [--module M] [--status S] [--query TEXT] [--project ID] [--json]
+ctxscribe idea show    IDEA_ID [--full] [--project ID] [--json]
+ctxscribe idea update  IDEA_ID [--status S] [--title T] [--note TEXT] [--project ID] [--json]
+ctxscribe idea append  IDEA_ID [--section NAME] [--text TEXT | --file PATH|-] [--project ID] [--json]
+ctxscribe idea promote IDEA_ID [--title T] [--type TYPE] [--criteria C ...] [--project ID] [--json]
+```
+
+- **Statuses:** `new`, `exploring`, `ready`, `promoted`, `parked`, `dropped`.
+- **`add`:** `--module` is a lowercase slug. `--file`/`--text` becomes the `## Idea` section; a file that already has `## ` sections is kept as the whole draft. Response: `idea_id`, `module_registered`, `file`, `next_steps`.
+- **`append`:** adds text at the end of `## <section>` (default `Solution`), creating the section before `## Log` when missing. Use it to add hundreds of lines without rewriting the file.
+- **`show`:** metadata + section outline (cheap); `--full` returns the content.
+- **`promote`:** requires a registered module (else add it with `add-modules`). Calls the normal `save` flow with a short description taken from `## Idea` plus a `Source idea:` pointer, then sets the idea `promoted` and records `promoted_to`. `duplicate` / `needs_clarification` results leave the idea unchanged.
+- `ideas/_index.md` is regenerated after every change.
+
+

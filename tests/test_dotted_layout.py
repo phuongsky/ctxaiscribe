@@ -84,6 +84,7 @@ class DottedLayoutTestCase(unittest.TestCase):
         readme = self.cfg / "README.md"
         text = readme.read_text(encoding="utf-8")
         self.assertIn("ctxscribe governance add-rule", text)
+        self.assertIn("## 3. Ideas", text)
         self.assertIn("agent skills", text)
         self.assertIn("leading `.`", text)
         readme.write_text("# mine\n", encoding="utf-8")

@@ -47,6 +47,8 @@ when running without a local install.
   Validates `--module` against the project's module registry and keyword evidence (`--text` is an alias for `--request`). Returns `status: "classified"` or `status: "needs_clarification"`.
 - **`ctxscribe save --module MODULE --title TITLE [--request TEXT] [--description DESC] [--type TYPE] [--criteria CRITERIA ...] [--related RELATED ...] [--project PROJECT_ID] [--json]`**
   Repeatable `--criteria` and `--related` flags are recommended across PowerShell, CMD, and POSIX shells (JSON arrays and semicolon-separated strings are also supported). Returns `status: "saved"`, `"duplicate"`, `"possible_duplicate"`, or `"needs_clarification"`.
+- **`ctxscribe idea add|list|show|update|append|promote ...`**
+  Idea incubator under `.ctxscribe/ideas/` (outside `requirements/`; the module may not exist yet). `promote` writes a short requirement and links back. See `docs/usage.md` section D2.
 - **`ctxscribe search --query QUERY [--project PROJECT_ID] [--limit LIMIT] [--json]`**
   Searches all configured module Markdown files (clamped `--limit` `1..100`, default `20`).
 - **`ctxscribe sync status [--project PROJECT_ID] [--json]`**

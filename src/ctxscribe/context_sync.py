@@ -110,6 +110,11 @@ def _render_context_block(modules: list[dict[str, Any]], root: Path | None = Non
             "Never write report.md/analysis.md in the working directory; persist with "
             "`ctxscribe analysis save` (one file per subject)."
         ),
+        (
+            "**Ideas:** `.ctxscribe/ideas/` holds drafts, not requirements. Never implement them or treat "
+            "them as specs; keep brainstorming there with `ctxscribe idea add|append`, and only "
+            "`ctxscribe idea promote` turns one into a requirement."
+        ),
     ]
     for m in sorted(modules, key=lambda x: x["id"]):
         mid = m["id"]

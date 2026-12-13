@@ -8,7 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, NoReturn
 
-from . import __version__, agent_adapters, analysis, core, migrate, token_optimizer, upgrade
+from . import __version__, agent_adapters, analysis, core, ideas, migrate, token_optimizer, upgrade
 from . import rules as gov_rules
 from .governance import engine as gov_engine
 
@@ -291,6 +291,60 @@ def build_parser() -> argparse.ArgumentParser:
         help="Check every registered module, not only active ones",
     )
     _add_json_flag(gov_val_p)
+    idea_p = sub.add_parser(
+        "idea",
+        help="Idea incubator: drafts kept OUTSIDE requirements/ (never implemented automatically)",
+    )
+    idea_sub = idea_p.add_subparsers(
+        dest="idea_command", required=True, parser_class=JsonArgumentParser
+    )
+
+    def _idea_common(parser: argparse.ArgumentParser) -> None:
+        parser.add_argument("--project", default=None, help="Project ID (defaults to CWD project)")
+        _add_json_flag(parser)
+
+    idea_add_p = idea_sub.add_parser("add", help="Start an idea (the module may not exist yet)")
+    idea_add_p.add_argument("--module", "-m", required=True, help="Module ID (new or existing)")
+    idea_add_p.add_argument("--title", "-t", required=True, help="Short idea title")
+    idea_add_p.add_argument("--text", default=None, help="The idea in a few sentences")
+    idea_add_p.add_argument("--file", default=None, help="Read the idea (or a full draft with ## sections) from a file or '-'")
+    idea_add_p.add_argument("--status", choices=ideas.IDEA_STATUSES, default="new")
+    _idea_common(idea_add_p)
+
+    idea_list_p = idea_sub.add_parser("list", help="List ideas (compact; no bodies)")
+    idea_list_p.add_argument("--module", "-m", default=None)
+    idea_list_p.add_argument("--status", choices=ideas.IDEA_STATUSES, default=None)
+    idea_list_p.add_argument("--query", "-q", default=None, help="Only ideas containing this text")
+    _idea_common(idea_list_p)
+
+    idea_show_p = idea_sub.add_parser("show", help="Show an idea's metadata and outline")
+    idea_show_p.add_argument("idea_id", help="e.g. IDEA-STUDENTS-001 or STUDENTS-001")
+    idea_show_p.add_argument("--full", action="store_true", help="Include the whole file content")
+    _idea_common(idea_show_p)
+
+    idea_upd_p = idea_sub.add_parser("update", help="Change status/title and/or add a log note")
+    idea_upd_p.add_argument("idea_id")
+    idea_upd_p.add_argument("--status", choices=ideas.IDEA_STATUSES, default=None)
+    idea_upd_p.add_argument("--title", default=None)
+    idea_upd_p.add_argument("--note", default=None, help="One-line note for the idea's Log")
+    _idea_common(idea_upd_p)
+
+    idea_app_p = idea_sub.add_parser("append", help="Add text to a section (Solution, Open questions, ...)")
+    idea_app_p.add_argument("idea_id")
+    idea_app_p.add_argument("--section", "-s", default="Solution", help="Section name (default: Solution)")
+    idea_app_p.add_argument("--text", default=None)
+    idea_app_p.add_argument("--file", default=None, help="Read the text from a file or '-' (stdin)")
+    _idea_common(idea_app_p)
+
+    idea_pro_p = idea_sub.add_parser(
+        "promote", help="Write a SHORT requirement from the idea (module must be registered)"
+    )
+    idea_pro_p.add_argument("idea_id")
+    idea_pro_p.add_argument("--title", default=None, help="Requirement title (default: idea title)")
+    idea_pro_p.add_argument("--type", default="feature", help="Requirement type (default: feature)")
+    idea_pro_p.add_argument("--criteria", action="append", default=[], help="Acceptance criterion (repeatable)")
+    _idea_common(idea_pro_p)
+
     ana_p = sub.add_parser(
         "analysis",
         help="Analysis cache — find, check and save ONE canonical analysis per subject "
@@ -835,6 +889,48 @@ def _read_analysis_body(args: argparse.Namespace) -> str | None:
         raise ValueError(f"Cannot read --body-file: {exc}") from exc
 
 
+def _read_text_arg(text: str | None, file: str | None, what: str) -> str | None:
+    if text is not None and file:
+        raise ValueError(f"Use either --text or --file for the {what}, not both.")
+    if text is not None:
+        return str(text)
+    if not file:
+        return None
+    if file == "-":
+        return sys.stdin.read()
+    path = Path(file).expanduser()
+    if token_optimizer.is_secret_file(path):
+        raise ValueError(f"Refusing to read a secret file as the {what}.")
+    try:
+        return path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ValueError(f"Cannot read --file: {exc}") from exc
+
+
+def _handle_idea(args: argparse.Namespace) -> dict[str, Any]:
+    project = _resolve_project(args.project)
+    cmd = args.idea_command
+    if cmd == "add":
+        return ideas.add_idea(
+            project, module=args.module, title=args.title,
+            body=_read_text_arg(args.text, args.file, "idea"), status=args.status,
+        )
+    if cmd == "list":
+        return ideas.list_ideas(project, module=args.module, status=args.status, query=args.query)
+    if cmd == "show":
+        return ideas.show_idea(project, args.idea_id, full=args.full)
+    if cmd == "update":
+        return ideas.update_idea(project, args.idea_id, status=args.status, title=args.title, note=args.note)
+    if cmd == "append":
+        text = _read_text_arg(args.text, args.file, "text")
+        return ideas.append_to_idea(project, args.idea_id, section=args.section, text=text or "")
+    if cmd == "promote":
+        return ideas.promote_idea(
+            project, args.idea_id, title=args.title, req_type=args.type, criteria=args.criteria,
+        )
+    raise core.RouterError(f"Unknown idea subcommand: {cmd}")
+
+
 def _handle_analysis(args: argparse.Namespace) -> dict[str, Any]:
     project = _resolve_project(args.project)
     pid = project["id"]
@@ -1028,6 +1124,7 @@ _HANDLERS = {
     "plan": _handle_plan,
     "governance": _handle_governance,
     "analysis": _handle_analysis,
+    "idea": _handle_idea,
     "index": _handle_index,
     "upgrade": _handle_upgrade,
     "migrate": _handle_migrate,
