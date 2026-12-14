@@ -144,7 +144,7 @@ def _render_context_block(modules: list[dict[str, Any]], root: Path | None = Non
                         lines.append(f"- **Installed Packs**: {', '.join(pack_list)}")
                     if (gov_root / ".investigation").is_dir():
                         lines.append(
-                            "- **Investigation Shorthand (`arr-investigation/`)**: "
+                            "- **Investigation Shorthand (`ctxscribe-investigation/`)**: "
                             "Load `.ctxscribe/governance/.investigation/AGENTS.md` "
                             "(read-only) and save reports to `.ctxscribe/governance/"
                             ".investigation/cases/<YYYY-MM-DD>-<slug>/report.md`."

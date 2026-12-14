@@ -9,7 +9,7 @@
 
 - **Capture requirements from natural chat:** Describe a feature, UI change, rule, or bug in any language; the AI classifies it to the right business module (`students`, `teachers`, `finance`, ...), checks duplicates, and saves clean Markdown.
 - **Auto-maintain checklists & master indexes:** Keeps companion `<module>-requirement-analysis-plan.md`, `_index.md`, and `_routing-rules.md` updated automatically.
-- **Business Rule Governance & Investigations (`ctxscribe governance`, `arr-investigation/`):** Protects critical invariants (`business-rules/`) and runs evidence-based, read-only root-cause investigations under `.investigation/cases/`.
+- **Business Rule Governance & Investigations (`ctxscribe governance`, `ctxscribe-investigation/`):** Protects critical invariants (`business-rules/`) and runs evidence-based, read-only root-cause investigations under `.investigation/cases/`.
 - **Reuse code-flow explanations (`ctxscribe analysis`):** Stores **one canonical document per subject** under `.ctxscribe/analysis/`, verified against Git blob hashes, repo document hashes, and URL TTLs so every AI chat reuses prior work instead of creating duplicate `report.md` files.
 - **Save tokens & redact secrets (`ctxscribe token` / UTO):** Compresses noisy logs while preserving errors/SQL exceptions/stack traces, searches allowed workspaces with automatic secret redaction, and audits sensitive files.
 - **Zero-risk multi-IDE MCP setup (`ctxscribe adapter`):** Auto-detects **Antigravity**, **Claude Code**, and **Codex**, exposing all 13 MCP tools (`8 arr_*` + `5 uto_*`) cleanly with backup and rollback.
@@ -23,7 +23,7 @@ Prerequisites: [`uv`](https://docs.astral.sh/uv/getting-started/installation/) (
 ### Option A: Use directly from GitHub (no clone needed)
 ```powershell
 # Install both Skills globally for Antigravity / Claude Code / Codex (~/.agents/skills/)
-npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require arr-investigation -g -y
+npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require ctxscribe-idea ctxscribe-rule ctxscribe-investigation ctxscribe-token -g -y
 
 # (Optional) Install the `ctxscribe` and `ctxscribe-mcp` commands globally
 uv tool install --force git+https://github.com/phuongsky/ctxaiscribe
@@ -33,7 +33,7 @@ uv tool install --force git+https://github.com/phuongsky/ctxaiscribe
 ```powershell
 uv tool install --force --editable "e:\Project\ai-requirement-router-ce"
 Copy-Item -Path "e:\Project\ai-requirement-router-ce\skills\ctxscribe-require\*" -Destination "$env:USERPROFILE\.agents\skills\ctxscribe-require\" -Recurse -Force
-Copy-Item -Path "e:\Project\ai-requirement-router-ce\skills\arr-investigation\*" -Destination "$env:USERPROFILE\.agents\skills\arr-investigation\" -Recurse -Force
+Copy-Item -Path "e:\Project\ai-requirement-router-ce\skills\ctxscribe-investigation\*" -Destination "$env:USERPROFILE\.agents\skills\ctxscribe-investigation\" -Recurse -Force
 ```
 
 ### Option C: Update another existing project in ONE command
@@ -166,7 +166,7 @@ ctxscribe adapter rollback --confirm                      # Optional: revert onl
   *"Analyze the code flow and data display logic of the attendance menu."*  
   → Calls `ctxscribe analysis find` first: answers directly from `## TL;DR` if fresh, or reads only changed diff lines if stale.
 - **Run a quick read-only investigation (no need to mention `.investigation/` or `cases/`):**  
-  `arr-investigation/ why is the class attendance rate wrong in module classes`  
+  `ctxscribe-investigation/ why is the class attendance rate wrong in module classes`  
   → Loads `.ctxscribe/governance/.investigation/` progressively and auto-saves `report.md` to `.ctxscribe/governance/.investigation/cases/<YYYY-MM-DD>-<slug>/report.md`.
 - **Export everything for stakeholders:**  
   *"Export all project requirements into a single bundle file."*

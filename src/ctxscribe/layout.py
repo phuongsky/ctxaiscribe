@@ -75,12 +75,13 @@ If an agent sandbox blocks both, allow it to read the `uv tool dir` folder or ap
 ## 2. Install the agent skills (separate from the CLI)
 
 ```bash
-npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require arr-investigation -y      # this project
-npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require arr-investigation -y -g   # all projects
+npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require ctxscribe-idea ctxscribe-rule ctxscribe-investigation ctxscribe-token -y      # this project
+npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require ctxscribe-idea ctxscribe-rule ctxscribe-investigation ctxscribe-token -y -g   # all projects
 ```
 
 Skills are **instructions for your AI agent**, not terminal commands. `ctxscribe-require` records
-requirements and reuses saved analyses; `arr-investigation` runs root-cause investigations. You ask
+requirements and reuses saved analyses; `ctxscribe-idea` incubates ideas; `ctxscribe-rule` writes business
+rules; `ctxscribe-investigation` runs root-cause investigations; `ctxscribe-token` saves tokens. You ask
 your agent in chat ("use ctxscribe-require to ...") and it runs the `ctxscribe` commands below for
 you. Without the skills the CLI still works, you just type the commands yourself.
 
@@ -104,7 +105,7 @@ ctxscribe analysis find --query "<flow>"                     # reuse a cached co
 ctxscribe analysis save --subject "<flow>" --module <module> # cache a new analysis
 ```
 
-## 5. Ideas (drafts, not requirements)
+## 5. Ideas (skill `ctxscribe-idea`)
 
 Brainstorm here instead of in `requirements/`: ideas never trigger automation and may be long
 (solutions, wireframes, code). The module can be new. Ask your agent: *"Save this as an idea in
@@ -119,7 +120,7 @@ ctxscribe idea show <id>                                     # outline; add --fu
 ctxscribe idea promote <id> --criteria "..."                 # decided: write a short requirement
 ```
 
-## 6. Business rules (governance)
+## 6. Business rules (skill `ctxscribe-rule`)
 
 ```bash
 ctxscribe governance init                                    # rule scaffold + base pack
@@ -131,16 +132,16 @@ ctxscribe governance sync                                    # refresh generated
 
 Fill the `TODO` sections of the new rule, validate, then set `status: ACTIVE` once it is approved.
 
-## 7. Root-cause investigation (skill `arr-investigation`)
+## 7. Root-cause investigation (skill `ctxscribe-investigation`)
 
 ```bash
 ctxscribe governance pack add investigation                  # install the pack (once)
 ```
 
-Ask: *"Use arr-investigation to find the root cause of ..."*. Reports go to
+Ask: *"Use ctxscribe-investigation to find the root cause of ..."*. Reports go to
 `governance/.investigation/cases/`.
 
-## 8. Token savings (UTO)
+## 8. Token savings (skill `ctxscribe-token`)
 
 Local and read-only unless noted; nothing leaves your machine.
 
@@ -184,6 +185,7 @@ Refresh them with `ctxscribe governance sync`; do not edit them by hand.
 # anything else (a README you changed) is left alone.
 PREVIOUS_README_HASHES = frozenset(
     {
+        "2be693c981493b16009ec644ca64760f46bf9c2af6862feb0f24bf040183fc9d",
         "61cde1adffbcbdc6eb8957858291ffdf7fe14b9964448cc995f6e26ae4134019",
         "7cacd6cec44d7f940377e8850be0ec3fbee435f3b963b4685483688ca30ae230",
         "fb332d00bb4dcfc51a3d0cb3e325b32f069e7b64705110bcafe5a985f6c163af",

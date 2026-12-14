@@ -1,25 +1,25 @@
 ---
-name: arr-investigation
+name: ctxscribe-investigation
 description: >-
-  Use when the user starts a message with arr-investigation/ or
-  /arr-investigation, or asks to investigate root causes, production anomalies,
+  Use when the user starts a message with ctxscribe-investigation/ or
+  /ctxscribe-investigation (the older arr-investigation/ also works), or asks to investigate root causes, production anomalies,
   metric discrepancies, unexpected behaviors, or cross-module regressions in a
   project without modifying application code.
 ---
 
-# ARR Investigation
+# Investigation
 
 Run structured, read-only root-cause investigations using `.ctxscribe/governance/.investigation/` and automatically save the final report into `cases/<YYYY-MM-DD>-<slug>/report.md` — even when the user only gives a short prompt such as:
 
 ```text
-arr-investigation/ tại sao tỷ lệ chuyên cần lớp học hiển thị sai ở module classes
+ctxscribe-investigation/ tại sao tỷ lệ chuyên cần lớp học hiển thị sai ở module classes
 ```
 
 Never require the user to mention `.investigation/` or `cases/` in their prompt.
 
 ## 1. Parse the Short Prompt
 
-Extract three things from any `arr-investigation/ <prompt>`, `/arr-investigation <prompt>`, or natural-language investigation request:
+Extract three things from any `ctxscribe-investigation/ <prompt>`, `/ctxscribe-investigation <prompt>` (or the older `arr-investigation/`), or natural-language investigation request:
 
 1. **Question / Symptom:** The anomaly, bug symptom, or metric mismatch to explain.
 2. **Target Module Hint (optional):** Any explicit module name/ID mentioned (e.g., `module classes` → `classes`). If omitted, resolve it semantically from registered modules.
@@ -27,7 +27,7 @@ Extract three things from any `arr-investigation/ <prompt>`, `/arr-investigation
 
 ## 2. Bootstrap Project & `.investigation/` Automatically
 
-Prefer `ctxscribe` on `PATH`; otherwise use `uvx --from git+https://github.com/phuongsky/ctxaiscribe ctxscribe`. Always pass `--json` and inspect `data`.
+Prefer `ctxscribe` on `PATH`; otherwise use `uvx --from git+https://github.com/phuongsky/ctxaiscribe ctxscribe`. If `ctxscribe` will not start (e.g. a `uv trampoline` sandbox error), try `python -m ctxscribe`, then `"$(uv tool dir)/ctxaiscribe/bin/python" -m ctxscribe` (Windows: `...\Scripts\python.exe`), then `uvx`, and keep the first that works. Always pass `--json` and inspect `data`. For rules see `ctxscribe-rule`; for log or code-search token savings see `ctxscribe-token`.
 
 1. **Ensure project registration:** If `.ctxscribe/modules.json` is missing (or `ctxscribe list-modules --json` returns `PROJECT_UNRESOLVED`), run:
    ```bash
@@ -78,7 +78,7 @@ Write the report in the user's language while preserving template sections, dire
 ## 5. Report Back & Hard Boundaries
 
 - **Read-only code & rules:** NEVER edit application source code, database schemas, migrations, or existing `business-rules/`.
-- **Do NOT auto-run `ctxscribe save`:** Investigating an `arr-investigation/` bug/anomaly is diagnostic, not a requirement-capture command. Only run `ctxscribe save` later if the user explicitly asks to record a fix/requirement from the findings.
+- **Do NOT auto-run `ctxscribe save`:** Investigating a `ctxscribe-investigation/` bug/anomaly is diagnostic, not a requirement-capture command. Only run `ctxscribe save` later if the user explicitly asks to record a fix/requirement from the findings.
 - **No fabricated claims:** State only file paths, symbols, queries, and command outputs directly observed in this session; mark inferences explicitly.
 - **Protect secrets & PII:** Never copy `.env*` values, API keys, credentials, emails, phone numbers, or raw production records into `report.md` or `evidence.md`.
 - **No automatic Git writes:** Never commit, push, or delete Git changes on your own.

@@ -136,4 +136,4 @@ Available MCP tools:
 - `ctxscribe token search`, `inventory`, `audit` and file-based `estimate`/`optimize` only work inside an allowed workspace. Without `UTO_WORKSPACES` that means the current directory tree and registered projects; set `UTO_WORKSPACES` (`;` on Windows, `:` on POSIX) to allow more roots.
 - Secret-looking files are skipped, and `search` masks likely secrets (private keys, cloud keys, tokens, `password=...`, URL credentials) in snippets and reports the number of redactions.
 
-See the agent-facing reference for tool schemas and storage details: [skills/ctxscribe-require/references/token-optimizer.md](../skills/ctxscribe-require/references/token-optimizer.md).
+See the agent-facing reference for tool schemas and storage details: [skills/ctxscribe-token/references/token-optimizer.md](../skills/ctxscribe-token/references/token-optimizer.md).

@@ -29,10 +29,10 @@ Prefix with `uvx --from git+https://github.com/phuongsky/ctxaiscribe ` when `ctx
 
 ## Investigations
 
-With the `arr-investigation` skill installed you can ask concisely:
+With the `ctxscribe-investigation` skill installed you can ask concisely:
 
 ```text
-arr-investigation/ why does the attendance report show 0 for class 10A?
+ctxscribe-investigation/ why does the attendance report show 0 for class 10A?
 ```
 
 The agent runs the investigation read-only and saves the report to
@@ -54,4 +54,4 @@ Do not edit managed files by hand. Concurrent `ctxscribe governance` runs are se
 ## For agents
 
 Load order, frontmatter subset, and safety rules are in the agent-facing reference:
-[skills/ctxscribe-require/references/governance-packs.md](../skills/ctxscribe-require/references/governance-packs.md).
+[skills/ctxscribe-rule/references/governance-packs.md](../skills/ctxscribe-rule/references/governance-packs.md).

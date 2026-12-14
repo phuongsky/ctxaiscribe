@@ -88,7 +88,7 @@ class DottedLayoutTestCase(unittest.TestCase):
         self.assertIn("uv tool install", text)
         self.assertIn("npx skills add", text)
         self.assertIn("## 5. Ideas", text)
-        self.assertIn("## 8. Token savings (UTO)", text)
+        self.assertIn("## 8. Token savings (skill `ctxscribe-token`)", text)
         self.assertIn("python -m ctxscribe", text)
         self.assertIn("leading `.`", text)
         readme.write_text("# mine\n", encoding="utf-8")
@@ -197,3 +197,20 @@ class DottedLayoutTestCase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SkillFilesTests(unittest.TestCase):
+    SKILLS = ("ctxscribe-require", "ctxscribe-idea", "ctxscribe-rule", "ctxscribe-investigation", "ctxscribe-token")
+
+    def test_each_skill_has_matching_frontmatter_and_is_installed_by_default(self) -> None:
+        from pathlib import Path
+
+        from ctxscribe import upgrade
+
+        root = Path(__file__).resolve().parents[1] / "skills"
+        self.assertEqual(set(upgrade.DEFAULT_SKILLS), set(self.SKILLS))
+        for name in self.SKILLS:
+            text = (root / name / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn(f"name: {name}\n", text)
+            self.assertIn("description:", text)
+        self.assertFalse((root / "arr-investigation").exists())

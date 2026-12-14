@@ -13,7 +13,13 @@ from .governance import engine as gov_engine
 
 DEFAULT_REPO_SPEC = "phuongsky/ctxaiscribe"
 DEFAULT_GIT_SOURCE = f"git+https://github.com/{DEFAULT_REPO_SPEC}"
-DEFAULT_SKILLS = ("ctxscribe-require", "arr-investigation")
+DEFAULT_SKILLS = (
+    "ctxscribe-require",
+    "ctxscribe-idea",
+    "ctxscribe-rule",
+    "ctxscribe-investigation",
+    "ctxscribe-token",
+)
 DEFAULT_TARGETS = ("AGENTS.md", "CLAUDE.md", "GEMINI.md")
 
 

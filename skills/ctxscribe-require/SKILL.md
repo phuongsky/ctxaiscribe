@@ -5,7 +5,6 @@ description: >-
   using AI Requirement Router (`ctxscribe`). Also scans the codebase to discover business modules.
   Use when the user asks to record a requirement, feature request, bug, enhancement or change
   request, classify or search existing requirements, or scan / discover / sync project modules.
-  Also use it to incubate ideas (drafts that are NOT requirements: "ý tưởng", brainstorm, design options).
   Also use it BEFORE analyzing or explaining how existing code, a screen, menu, flow or module
   works, to reuse a saved analysis instead of re-reading the code.
 ---
@@ -38,8 +37,10 @@ Only if all three fail, report the exact error and tell the user to allow the sa
 | Scan or discover modules | [module-discovery.md](references/module-discovery.md) |
 | Share via Git, sync AGENTS.md/CLAUDE.md, export | [context-sync.md](references/context-sync.md) |
 | Analyze or explain existing code | [analysis-cache.md](references/analysis-cache.md) |
-| Governance packs (`ctxscribe governance ...`) | [governance-packs.md](references/governance-packs.md) |
-| Token tools, adapters (`ctxscribe token ...`, `ctxscribe adapter ...`) | [token-optimizer.md](references/token-optimizer.md) |
+| Business rules, governance packs | skill `ctxscribe-rule` |
+| Ideas, brainstorming, design options | skill `ctxscribe-idea` |
+| Token savings (`ctxscribe token ...`) | skill `ctxscribe-token` |
+| Root-cause investigation | skill `ctxscribe-investigation` |
 | Any flag, response schema or error code | [cli-reference.md](references/cli-reference.md) (large: search it, do not read it whole) |
 
 ## Analyze or explain existing code: reuse first
@@ -50,9 +51,9 @@ Do not start reading code and do not write a new `report.md`. Run `$ARR analysis
 
 When the user states a feature, UI change, business rule or bug fix, run the workflow below immediately. Do not ask permission and do not print `ctxscribe save` for approval. Ask a question only when `classify` returns `needs_clarification` or confidence is below 70%.
 
-Do not capture ordinary questions or explanations. Root-cause investigations (`arr-investigation/...`, `.investigation/`) belong to the `arr-investigation` skill; run `ctxscribe save` for them only if the user asks to turn a finding into a requirement.
+Do not capture ordinary questions or explanations. Root-cause investigations (`ctxscribe-investigation/...`, `.investigation/`) belong to the `ctxscribe-investigation` skill; run `ctxscribe save` for them only if the user asks to turn a finding into a requirement.
 
-1. **Resolve the project.** `$ARR list-modules --json`. On `PROJECT_UNRESOLVED`, run `$ARR register . --json` (registers, scans and adds modules in one step; never overwrites custom modules). If several unrelated projects match, ask the user. After a first registration, suggest `ctxscribe governance init` when `.ctxscribe/governance/` is missing. To create a business rule (BR-xxx) run `ctxscribe governance add-rule --module <id> --title "..." --json`, then fill its `TODO` sections and run `ctxscribe governance validate`.
+1. **Resolve the project.** `$ARR list-modules --json`. On `PROJECT_UNRESOLVED`, run `$ARR register . --json` (registers, scans and adds modules in one step; never overwrites custom modules). If several unrelated projects match, ask the user. After a first registration, suggest `ctxscribe governance init` when `.ctxscribe/governance/` is missing. Business rules (BR-xxx) belong to the `ctxscribe-rule` skill.
 2. **Pick modules** from `list-modules` by business meaning, not keywords. One primary module, plus `--related` only when materially affected. Never invent module ids.
 3. **Deduplicate.** `$ARR search --query "KEYWORDS" --json`. If the scope is already recorded, do not save; report the existing id, module and file.
 4. **Classify.** Determine `--module`, `--type` (`feature`, `ui`, `bug`, `rule`, `report`, `permission`, `integration`, ...), a concise `--title`, a faithful `--description`, and testable `--criteria` (only what was stated or clearly implied). Validate: `$ARR classify --request "..." --module ID --type TYPE --json`. On `needs_clarification`, ask one question and stop.
@@ -68,21 +69,13 @@ Do not capture ordinary questions or explanations. Root-cause investigations (`a
 
 ## Ideas are drafts, not requirements
 
-When the user is brainstorming (says "idea", "ý tưởng", "brainstorm", asks which design or approach is best, or wants a solution sketched), store it as an idea and do **not** run `save`:
-
-```bash
-$ARR idea add --module ID --title "TITLE" --text "the idea in a few sentences" --json   # module may not exist yet
-$ARR idea append IDEA_ID --section Solution --file - --json   # pipe long solutions, wireframes, code sketches
-$ARR idea update IDEA_ID --status exploring --note "decision so far" --json
-```
-
-Put the long solution in the idea (`append`), never in a requirement. Never implement an idea, and never treat `.ctxscribe/ideas/` as a spec. When the user says it is decided, `$ARR idea promote IDEA_ID --criteria "..." --json` writes a short requirement (add the module first with `add-modules` if `idea add` reported `module_registered: false`). List with `$ARR idea list --json`, read with `$ARR idea show IDEA_ID --json` (outline) or `--full`.
+When the user is brainstorming ("idea", "ý tưởng", which design is best, sketch a solution), do **not** run `save`: use the `ctxscribe-idea` skill (`$ARR idea add|append|promote`).
 
 ## Other tasks (details in the references above)
 
 - **Modules:** run discovery only after a new registration, when no modules exist, or when asked. Propose modules to the user first, then write them with `$ARR add-modules --json` (append-only).
 - **Sharing:** `$ARR sync status --json` (read-only Git state), `$ARR sync context --dry-run --json` then `--json` for the AGENTS.md block, `$ARR export --bundle --json` for non-Git readers.
-- **Token tools:** `$ARR token search|optimize|estimate|inventory|audit|stats|doctor ... --json`. Never summarize away business rules, `.resx`, `AGENTS.md` or requirement files; when unsure, return the full output.
+- **Token tools:** use the `ctxscribe-token` skill (`$ARR token ... --json`).
 
 ## Safety
 

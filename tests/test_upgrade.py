@@ -104,7 +104,8 @@ class UpgradeTestCase(unittest.TestCase):
         self.assertEqual(len(calls), 4)
         self.assertEqual(calls[0][:4], ["/usr/bin/npx", "skills", "add", upgrade.DEFAULT_REPO_SPEC])
         self.assertIn("-g", calls[0])
-        self.assertIn("arr-investigation", calls[0])
+        for skill in ("ctxscribe-require", "ctxscribe-idea", "ctxscribe-rule", "ctxscribe-investigation", "ctxscribe-token"):
+            self.assertIn(skill, calls[0])
         self.assertEqual(calls[1], ["/usr/bin/uv", "tool", "install", "--force", upgrade.DEFAULT_GIT_SOURCE])
         self.assertEqual(calls[2][:3], ["/usr/bin/arr", "governance", "sync"])
         self.assertEqual(calls[3][:3], ["/usr/bin/arr", "sync", "context"])

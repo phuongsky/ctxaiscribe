@@ -16,7 +16,7 @@ Requirements: Python 3.11+ or [`uv`](https://docs.astral.sh/uv/getting-started/i
 
 ```bash
 # 1. Install the Skills for this project (add -g to install globally)
-npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require arr-investigation -y
+npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require ctxscribe-idea ctxscribe-rule ctxscribe-investigation ctxscribe-token -y
 
 # 2. Verify ctxscribe without cloning
 uvx --from git+https://github.com/phuongsky/ctxaiscribe ctxscribe --help
@@ -67,7 +67,7 @@ Chat ─► AI Agent (semantic intent) ─► Skill / AGENTS.md ─► ctxscribe
 - **Agent handles semantics; `ctxscribe` enforces structure:** validates modules, prevents collisions/duplicates, and writes files atomically with inter-process file locks.
 - **Reuse analyses first:** before reading source code to explain a flow or screen, agents call `ctxscribe analysis find`; fresh hits return the `## TL;DR` without re-reading files or spawning stray `report.md` files.
 - **Zero-copy references:** code sources track Git blob IDs (`git diff` delta on changes), repo documents (`.docx`, `.pdf`, ...) track SHA-256 hashes in place, and web links track TTL (offline by default).
-- **Short investigation trigger:** prompt `arr-investigation/ <question>` (or `/arr-investigation <question>`) to run read-only root-cause checks and auto-save into `.ctxscribe/governance/.investigation/cases/<YYYY-MM-DD>-<slug>/report.md`.
+- **Short investigation trigger:** prompt `ctxscribe-investigation/ <question>` (or `/ctxscribe-investigation <question>`) to run read-only root-cause checks and auto-save into `.ctxscribe/governance/.investigation/cases/<YYYY-MM-DD>-<slug>/report.md`.
 
 Workflow, discovery, and format details: [docs/concepts.md](docs/concepts.md).
 

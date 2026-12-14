@@ -1094,7 +1094,7 @@ ctxscribe analysis index [--project ID] [--json]
 
 ### 18. `ctxscribe upgrade`
 
-Run the full project upgrade pipeline in a single command (`npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require arr-investigation -y`, `uv tool install --force ...`, `ctxscribe governance sync`, and `ctxscribe sync context --targets AGENTS.md,CLAUDE.md,GEMINI.md`):
+Run the full project upgrade pipeline in a single command (`npx skills add phuongsky/ctxaiscribe --skill ctxscribe-require ctxscribe-investigation -y`, `uv tool install --force ...`, `ctxscribe governance sync`, and `ctxscribe sync context --targets AGENTS.md,CLAUDE.md,GEMINI.md`):
 
 ```bash
 uvx --from git+https://github.com/phuongsky/ctxaiscribe ctxscribe upgrade [--global-skills|-g] [--targets AGENTS.md,CLAUDE.md,GEMINI.md] [--source SPEC_OR_PATH] [--inline] [--skip-skills] [--skip-cli] [--skip-governance] [--skip-context] [--dry-run] [--project ID] [--json]
