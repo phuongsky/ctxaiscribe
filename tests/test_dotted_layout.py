@@ -84,8 +84,12 @@ class DottedLayoutTestCase(unittest.TestCase):
         readme = self.cfg / "README.md"
         text = readme.read_text(encoding="utf-8")
         self.assertIn("ctxscribe governance add-rule", text)
-        self.assertIn("## 3. Ideas", text)
         self.assertIn("agent skills", text)
+        self.assertIn("uv tool install", text)
+        self.assertIn("npx skills add", text)
+        self.assertIn("## 5. Ideas", text)
+        self.assertIn("## 8. Token savings (UTO)", text)
+        self.assertIn("python -m ctxscribe", text)
         self.assertIn("leading `.`", text)
         readme.write_text("# mine\n", encoding="utf-8")
         self.run_cli(["register", "."])
@@ -127,7 +131,7 @@ class DottedLayoutTestCase(unittest.TestCase):
                     rc = int(exc.code or 0)
             self.assertEqual(rc, 0, f"README command does not exist: ctxscribe {' '.join(words)}")
             checked += 1
-        self.assertGreaterEqual(checked, 15)
+        self.assertGreaterEqual(checked, 30)
 
     def test_generated_tree_uses_dotted_static_names(self) -> None:
         self.run_cli(["register", "."])

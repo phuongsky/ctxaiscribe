@@ -14,6 +14,13 @@ uvx --from git+https://github.com/phuongsky/ctxaiscribe ctxscribe <subcommand> [
 uvx --from ctxaiscribe ctxscribe <subcommand> [options]
 ```
 
+If the `ctxscribe` launcher cannot start (a `uv trampoline` error in a sandbox), call the same CLI through Python:
+
+```bash
+python -m ctxscribe <subcommand> [options]                                   # if ctxscribe is installed in that Python
+"$(uv tool dir)/ctxaiscribe/bin/python" -m ctxscribe <subcommand> [options]  # Windows: ...\ctxaiscribe\Scripts\python.exe
+```
+
 ### Global Options
 
 | Flag | Description |

@@ -22,6 +22,15 @@ uvx --from git+https://github.com/phuongsky/ctxaiscribe ctxscribe
 
 (or plain `ctxscribe` if installed). Every command prints one JSON envelope on stdout: success `{"success": true, "data": {...}, "error": null}`, failure `exit 1` with `error.code`/`error.message`. Check `uv --version` first; if `uv` is missing, give <https://docs.astral.sh/uv/getting-started/installation/> and do not install anything without permission.
 
+**If `ctxscribe` will not start** (for example a `uv trampoline` / launcher error inside a sandbox), do not stop and do not ask the user to run it elsewhere. Try, in this order, and keep the first that works as `$ARR` for the rest of the session:
+
+1. `python -m ctxscribe` (or `py -m ctxscribe` on Windows), the same CLI without the `ctxscribe.exe` launcher.
+2. The tool environment's own Python: `"$(uv tool dir)/ctxaiscribe/bin/python" -m ctxscribe` (Windows: `"$(uv tool dir)\ctxaiscribe\Scripts\python.exe" -m ctxscribe`).
+3. `uvx --from git+https://github.com/phuongsky/ctxaiscribe ctxscribe`.
+
+Only if all three fail, report the exact error and tell the user to allow the sandbox to read the `uv tool dir` folder (or approve running the command outside the sandbox).
+
+
 ## Load only what the task needs
 
 | Task | Read |
