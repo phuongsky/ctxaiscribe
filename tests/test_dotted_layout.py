@@ -214,3 +214,13 @@ class SkillFilesTests(unittest.TestCase):
             self.assertIn(f"name: {name}\n", text)
             self.assertIn("description:", text)
         self.assertFalse((root / "arr-investigation").exists())
+
+
+class ContextBlockTests(unittest.TestCase):
+    def test_managed_block_points_agents_to_token_skill(self) -> None:
+        from ctxscribe.context_sync import _render_context_block
+
+        block = _render_context_block([{"id": "orders", "file": "x.md"}])
+        self.assertIn("**Token savings:**", block)
+        self.assertIn("ctxscribe-token", block)
+        self.assertIn("Never compress", block)

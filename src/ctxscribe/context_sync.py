@@ -115,6 +115,11 @@ def _render_context_block(modules: list[dict[str, Any]], root: Path | None = Non
             "them as specs; keep brainstorming there with `ctxscribe idea add|append`, and only "
             "`ctxscribe idea promote` turns one into a requirement."
         ),
+        (
+            "**Token savings:** for logs >200 lines or code search use the `ctxscribe-token` skill "
+            "(`ctxscribe token optimize|search`). Never compress rules, `.resx`, requirements; "
+            "if unsure keep all."
+        ),
     ]
     for m in sorted(modules, key=lambda x: x["id"]):
         mid = m["id"]
